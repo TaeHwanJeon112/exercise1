@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중학 수학 핵심 퀴즈</title>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; background-color: #ffffff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        #quiz-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 90%; max-width: 500px; text-align: center; border: 1px solid #eee; }
+        h1 { color: #333; font-size: 1.5rem; margin-bottom: 20px; }
+        .question { font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        button { padding: 12px; font-size: 1rem; border: 1px solid #ddd; border-radius: 8px; background-color: #f9f9f9; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #e3f2fd; border-color: #2196f3; }
+        #result { margin-top: 20px; font-weight: bold; font-size: 1.2rem; display: none; }
+        .score { color: #2196f3; }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <h1>🔢 수학 실력 점검 퀴즈</h1>
+    <div id="quiz">
+        <div class="question" id="question">문제를 불러오는 중...</div>
+        <div class="options" id="options"></div>
+    </div>
+    <div id="result">
+        <p>🎉 퀴즈 종료!</p>
+        <p>당신의 점수는 <span class="score" id="score">0</span> / <span id="total">0</span> 입니다.</p>
+        <button onclick="location.reload()">다시 도전하기</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "x + 5 = 12 일 때, x의 값은?", a: ["5", "7", "12", "17"], correct: 1 },
+        { q: "반지름이 3인 원의 넓이는? (원주율은 3으로 계산)", a: ["9", "18", "27", "36"], correct: 2 },
+        { q: "다음 중 소수가 아닌 것은?", a: ["2", "3", "5", "9"], correct: 3 }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function loadQuiz() {
+        const qEl = document.getElementById("question");
+        const oEl = document.getElementById("options");
+        const currentQuiz = quizData[currentIdx];
+
+        qEl.innerText = `${currentIdx + 1}. ${currentQuiz.q}`;
+        oEl.innerHTML = "";
+
+        currentQuiz.a.forEach((opt, i) => {
+            const btn = document.createElement("button");
+            btn.innerText = opt;
+            btn.onclick = () => selectAnswer(i);
+            oEl.appendChild(btn);
+        });
+    }
+
+    function selectAnswer(idx) {
+        if (idx === quizData[currentIdx].correct) score++;
+        currentIdx++;
+
+        if (currentIdx < quizData.length) {
+            loadQuiz();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        document.getElementById("score").innerText = score;
+        document.getElementById("total").innerText = quizData.length;
+    }
+
+    loadQuiz();
+</script>
+
+</body>
+</html>
